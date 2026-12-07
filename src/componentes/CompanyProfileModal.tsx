@@ -10,7 +10,7 @@ interface CompanyProfileModalProps {
 }
 
 export function CompanyProfileModal({ isOpen, onClose }: CompanyProfileModalProps) {
-  const { user, login } = useAuthStore();
+  const { user, updateUser } = useAuthStore();
   const { theme } = useThemeStore();
   const { orders } = useOrderStore();
   const { addToCart } = useCartStore();
@@ -27,7 +27,7 @@ export function CompanyProfileModal({ isOpen, onClose }: CompanyProfileModalProp
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    login({
+    updateUser({
       ...user,
       billingEmail,
       phone,
