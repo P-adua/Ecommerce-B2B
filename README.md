@@ -69,6 +69,7 @@ O catálogo de produtos é carregado de uma API própria: [Ecommerce-B2B-API](ht
 - **React Query para dados do servidor, Zustand para estado da interface.** Os dois resolvem problemas diferentes: o primeiro cuida de cache, carregamento e erro de dados que vêm da API, o segundo guarda o que só existe no navegador.
 - **Camada de serviço com mapper:** a API devolve o produto no formato do banco (preço em centavos, specs em campos separados) e o `services/products.ts` converte para o formato que os componentes usam. Se a API mudar, só esse arquivo muda.
 - **Erros tratados na área do catálogo:** se a API cair, header, carrinho e modais continuam funcionando.
+- **token e o trade-off (localStorage, validade curta, cookie httpOnly + refresh token no roadmap:** Login sendo feito via persist do Zustand, utilizando localStorage para guardar token de login + 2h de validade do token. Mantém sessão ativa pós f5 e desloga pós f5 + logout. 
 
 ## Roadmap
 
