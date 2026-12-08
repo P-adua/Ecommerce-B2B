@@ -11,8 +11,10 @@ import { useThemeStore } from "../store/useThemeStore";
 import { QuickOrderModal } from "../componentes/QuickOrderModal";
 import { useCompareStore } from "../store/useCompareStore";
 import { CompareModal } from "../componentes/CompareModal";
+import { useSessionSync } from "../hooks/useSessionSync";
 
 function App() {
+  useSessionSync();
   const { data: products = [], isPending, isError, refetch } = useProducts();
   const [isCompareOpen, setIsCompareOpen] = useState(false);
   const { addToCart, totalItems } = useCartStore();

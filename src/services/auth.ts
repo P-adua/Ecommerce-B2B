@@ -1,4 +1,5 @@
 import type { CompanyUser } from "../types/auth";
+import { authFetch } from "../services/http.ts";
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -22,5 +23,11 @@ export async function loginRequest(email: string, password: string): Promise<Log
     throw new Error(body?.message ?? "Não foi possível entrar. Tente novamente.");
   }
 
+  return res.json();
+}
+
+export async function fetchMe(): Promise<CompanyUser> {
+  const res = await authFetch("/me");
+  if (!res.ok) throw new Error(`Erro ${res.status} ao validar a sessão`);
   return res.json();
 }
